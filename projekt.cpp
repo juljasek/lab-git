@@ -19,13 +19,21 @@ bool czy_pierwsza(int n){
 
 int main(){
 	int x;
-	cin >> x;
+	if (!(cin >> x))
+        return 0;
+
+    if(x <=0){
+        cout << "Blad: liczba musi byc dodatnia!" <<endl;
+        return 0;
+    }
 
 	cout << "Wczytano: " << x << endl;
 
-	if(czy_pierwsza(x))
-        cout << "Liczba jest pierwsza" << endl;
-    else
-        cout << "Liczba nie jest pierwsza" << endl;
+	bool pierwsza = czy_pierwsza(x);
+	cout << x << " -> "<<(pierwsza ? "TAK" : "NIE") << endl;
+
+
 	return 0;
 }
+
+
